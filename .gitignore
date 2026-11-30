@@ -3,3 +3,4 @@ merged-backend/db_backup_orders.json
 merged-backend/*.db
 merged-backend/*.sqlite3
 *.db-journal
+index.backup*.html
