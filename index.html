@@ -225,7 +225,7 @@
 
   /* Product image layer (local image + SVG fallback) */
   .card-media .product-media-inner{position:relative;width:100%;height:100%}
-  .card-media img.product-img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center;padding:14px;background:radial-gradient(circle at 50% 40%, #23213f 0%, #14122a 100%);display:none;z-index:1}
+  .card-media img.product-img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center;padding:14px;background:radial-gradient(circle at 50% 40%, #23213f 0%, #14122a 100%);opacity:0;transition:opacity 200ms ease;z-index:1}
   .card-media .product-fallback{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;z-index:0}
   .card-media .product-fallback svg{width:100%;height:100%;display:block}
   .card-media .product-media-inner.has-product-img .product-fallback{display:none}
@@ -1901,8 +1901,8 @@ function cardHTML(p){
             alt="${esc(p.game)} تصویر"
             loading="lazy"
             decoding="async"
-            onload="this.style.display='block';this.parentElement.classList.add('has-product-img')"
-            onerror="this.style.display='none';this.parentElement.classList.remove('has-product-img')"
+            onload="this.style.opacity='1';this.parentElement.classList.add('has-product-img')"
+          onerror="this.style.opacity='0';this.parentElement.classList.remove('has-product-img')"
           />
           <img
             class="poster"
@@ -1954,10 +1954,10 @@ function gameCardHTML(key){
           class="product-img"
           src="${img}"
           alt="${esc(detail.title)}"
-          loading="lazy"
+          loading="eager"
           decoding="async"
-          onload="this.style.display='block';this.parentElement.classList.add('has-product-img')"
-          onerror="this.style.display='none';this.parentElement.classList.remove('has-product-img')"
+          onload="this.style.opacity='1';this.parentElement.classList.add('has-product-img')"
+          onerror="this.style.opacity='0';this.parentElement.classList.remove('has-product-img')"
         />
         <div class="product-fallback" aria-hidden="true">${artSVG(items[0])}</div>
       </div>
@@ -2026,7 +2026,7 @@ function renderGameDrawer(){
       </div>
       <div class="game-price-list" aria-label="قیمت محصولات ${esc(detail.title)}">
         ${products.map((product, pi) => `<div class="game-price${pi === 0 ? ' selected' : ''}" data-pick="${esc(product.id)}" tabindex="0" role="button">
-          <img class="gp-thumb" src="assets/posters-thumb/${key}.jpg" alt="" loading="lazy" onerror="this.onerror=null;this.src='assets/posters/${key}.jpg'">
+          <img class="gp-thumb" src="${esc(product.img || ('assets/posters-thumb/' + key + '.jpg'))}" alt="" loading="lazy" onerror="this.style.display='none'">
           <div class="gp-info">
             <span class="gp-name">${esc(product.title)}</span>
             <div class="gp-price-row">
