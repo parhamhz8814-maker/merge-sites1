@@ -1959,15 +1959,6 @@ function gameCardHTML(key){
           onload="this.style.display='block';this.parentElement.classList.add('has-product-img')"
           onerror="this.style.display='none';this.parentElement.classList.remove('has-product-img')"
         />
-        <img
-          class="poster"
-          src="assets/posters-thumb/${key}.jpg"
-          alt="${esc(detail.title)}"
-          loading="lazy"
-          decoding="async"
-          onload="this.parentElement.classList.add('has-poster')"
-          onerror="this.onerror=null;this.src='assets/posters/${key}.jpg'"
-        />
         <div class="product-fallback" aria-hidden="true">${artSVG(items[0])}</div>
       </div>
       <span class="card-badge">${toFa(items.length)} محصول</span>
