@@ -225,7 +225,7 @@
 
   /* Product image layer (local image + SVG fallback) */
   .card-media .product-media-inner{position:relative;width:100%;height:100%}
-  .card-media img.product-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none;z-index:1}
+  .card-media img.product-img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center;padding:14px;background:radial-gradient(circle at 50% 40%, #23213f 0%, #14122a 100%);display:none;z-index:1}
   .card-media .product-fallback{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;z-index:0}
   .card-media .product-fallback svg{width:100%;height:100%;display:block}
   .card-media .product-media-inner.has-product-img .product-fallback{display:none}
